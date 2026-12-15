@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:uAudio.App.ViewModels"
+             x:Class="uAudio.App.Views.TrackHeaderView"
+             x:DataType="vm:TrackViewModel"
+             Height="120">
+    <Border Background="#2D2D30" BorderBrush="#555555" BorderThickness="0,0,1,1">
+        <StackPanel Margin="8,6" Spacing="4">
+            <TextBox Text="{Binding Name}"
+                     FontWeight="Bold"
+                     FontSize="13"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Padding="2" />
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="Vol:" FontSize="11" Foreground="#AAAAAA" VerticalAlignment="Center" />
+                <Slider Value="{Binding Volume}"
+                        Minimum="0" Maximum="1"
+                        Width="84"
+                        VerticalAlignment="Center" />
+                <TextBlock Text="{Binding VolumePercentText}" FontSize="10" Foreground="#AAAAAA" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <CheckBox Content="Mute" IsChecked="{Binding IsMuted}" FontSize="11" />
+                <Button Content="✕ Del"
+                        FontSize="10"
+                        Background="#662222"
+                        Padding="6,2"
+                        Command="{Binding DeleteTrackCommand}" />
+            </StackPanel>
+            <Button Content="+ Add File"
+                    FontSize="10"
+                    Background="#225522"
+                    Padding="6,2"
+                    HorizontalAlignment="Left"
+                    Command="{Binding AddClipCommand}" />
+        </StackPanel>
+    </Border>
+</UserControl>
