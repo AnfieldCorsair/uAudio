@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/uAudio.App/uAudio.App.csproj" />
+    <Project Path="src/uAudio.Audio/uAudio.Audio.csproj" />
+    <Project Path="src/uAudio.Core/uAudio.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/uAudio.Audio.Tests/uAudio.Audio.Tests.csproj" />
+    <Project Path="tests/uAudio.Core.Tests/uAudio.Core.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>uAudio.Audio</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\uAudio.Core\uAudio.Core.csproj" />
+    <PackageReference Include="SoundFlow" Version="1.4.2" />
+  </ItemGroup>
+</Project>

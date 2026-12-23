@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="uAudio.App.Views.MessageDialog"
+        Width="460"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#2D2D30">
+    <StackPanel Margin="16" Spacing="14">
+        <TextBlock x:Name="MessageText"
+                   Foreground="#DDDDDD"
+                   TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="8">
+            <Button x:Name="PrimaryButton" MinWidth="84" IsDefault="True" Click="PrimaryButton_Click" />
+            <Button x:Name="SecondaryButton" MinWidth="84" Click="SecondaryButton_Click" />
+            <Button x:Name="CancelButton" MinWidth="84" IsCancel="True" Click="CancelButton_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

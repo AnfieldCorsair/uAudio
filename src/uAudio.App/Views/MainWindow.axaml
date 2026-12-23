@@ -1,0 +1,133 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:uAudio.App.ViewModels"
+        xmlns:views="using:uAudio.App.Views"
+        xmlns:controls="using:uAudio.App.Controls"
+        x:Class="uAudio.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="uAudio"
+        Width="1280"
+        Height="760"
+        Background="#1E1E1E"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Ctrl+N" Command="{Binding NewProjectCommand}" />
+        <KeyBinding Gesture="Ctrl+O" Command="{Binding OpenProjectCommand}" />
+        <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveProjectCommand}" />
+        <KeyBinding Gesture="Ctrl+Shift+S" Command="{Binding SaveProjectAsCommand}" />
+        <KeyBinding Gesture="Ctrl+E" Command="{Binding ExportMixCommand}" />
+        <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+        <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+        <KeyBinding Gesture="Ctrl+T" Command="{Binding AddTrackCommand}" />
+        <KeyBinding Gesture="Ctrl+X" Command="{Binding CutSelectionCommand}" />
+        <KeyBinding Gesture="Ctrl+Shift+X" Command="{Binding TrimSelectionCommand}" />
+        <KeyBinding Gesture="Ctrl+OemPlus" Command="{Binding ZoomInCommand}" />
+        <KeyBinding Gesture="Ctrl+OemMinus" Command="{Binding ZoomOutCommand}" />
+        <KeyBinding Gesture="Ctrl+D0" Command="{Binding ResetZoomCommand}" />
+        <KeyBinding Gesture="F1" Command="{Binding ShowShortcutsCommand}" />
+    </Window.KeyBindings>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Toolbar -->
+        <Border Grid.Row="0" Background="#2D2D30" Padding="6">
+            <WrapPanel VerticalAlignment="Center">
+                <Button Content="New" Margin="4,0" Padding="10,4" FontSize="12" Command="{Binding NewProjectCommand}" />
+                <Button Content="Open" Margin="4,0" Padding="10,4" FontSize="12" Command="{Binding OpenProjectCommand}" />
+                <Button Content="Save" Margin="4,0" Padding="10,4" FontSize="12" Background="#2E5E88" Foreground="White" Command="{Binding SaveProjectCommand}" />
+                <Button Content="Save As" Margin="4,0" Padding="10,4" FontSize="12" Command="{Binding SaveProjectAsCommand}" />
+                <Button Content="Export WAV" Margin="4,0" Padding="10,4" FontSize="12" Background="#7A5A22" Foreground="White" Command="{Binding ExportMixCommand}" />
+
+                <Border Width="1" Height="20" Background="#555555" Margin="8,0" />
+
+                <Button Content="Add Track" Margin="4,0" Padding="10,4" FontSize="12" Background="#335533" Foreground="White" Command="{Binding AddTrackCommand}" />
+
+                <Border Width="1" Height="20" Background="#555555" Margin="8,0" />
+
+                <Button Content="Play" Margin="4,0" Padding="10,4" FontSize="12" Background="#335577" Foreground="White" Command="{Binding PlayCommand}" />
+                <Button Content="Pause" Margin="4,0" Padding="10,4" FontSize="12" Background="#555533" Foreground="White" Command="{Binding PauseCommand}" />
+                <Button Content="Stop" Margin="4,0" Padding="10,4" FontSize="12" Background="#553333" Foreground="White" Command="{Binding StopCommand}" />
+
+                <Border Width="1" Height="20" Background="#555555" Margin="8,0" />
+
+                <Button Content="Undo" Margin="4,0" Padding="10,4" FontSize="12" Command="{Binding UndoCommand}" />
+                <Button Content="Redo" Margin="4,0" Padding="10,4" FontSize="12" Command="{Binding RedoCommand}" />
+                <Button Content="Cut" Margin="4,0" Padding="10,4" FontSize="12" Command="{Binding CutSelectionCommand}" />
+                <Button Content="Trim" Margin="4,0" Padding="10,4" FontSize="12" Command="{Binding TrimSelectionCommand}" />
+
+                <Border Width="1" Height="20" Background="#555555" Margin="8,0" />
+
+                <TextBlock Text="Zoom:" Foreground="#CCCCCC" VerticalAlignment="Center" Margin="4,0" />
+                <Slider Value="{Binding PixelsPerSecond}"
+                        Minimum="10" Maximum="500"
+                        Width="150"
+                        VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ZoomText}" Foreground="#AAAAAA" FontSize="10" VerticalAlignment="Center" Margin="4,0" />
+
+                <Border Width="1" Height="20" Background="#555555" Margin="8,0" />
+
+                <CheckBox Content="Edit All Tracks"
+                          IsChecked="{Binding EditAllTracks}"
+                          Foreground="#CCCCCC"
+                          VerticalAlignment="Center"
+                          Margin="4,0"
+                          FontSize="11" />
+
+                <Button Content="Keys" Margin="4,0" Padding="10,4" FontSize="12" ToolTip.Tip="F1 — shortcuts / горячие клавиши" Command="{Binding ShowShortcutsCommand}" />
+
+                <TextBlock Text="{Binding ProjectDisplayName}"
+                           Foreground="#AAAAAA"
+                           FontSize="11"
+                           VerticalAlignment="Center"
+                           Margin="16,0,0,0" />
+
+                <TextBlock Text="{Binding CurrentTimeText}"
+                           Foreground="#00FF00"
+                           FontFamily="Consolas"
+                           FontSize="16"
+                           VerticalAlignment="Center"
+                           Margin="20,0,0,0" />
+            </WrapPanel>
+        </Border>
+
+        <!-- Timeline: headers column + rendered lanes, one ScrollViewer keeps them in sync -->
+        <ScrollViewer Grid.Row="1"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Auto">
+            <Grid ColumnDefinitions="176,*">
+                <ItemsControl Grid.Column="0" ItemsSource="{Binding Tracks}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TrackViewModel">
+                            <views:TrackHeaderView />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <controls:TimelineControl x:Name="Timeline"
+                                          Grid.Column="1"
+                                          Tracks="{Binding Tracks}"
+                                          PixelsPerSecond="{Binding PixelsPerSecond}"
+                                          CurrentTime="{Binding CurrentTimeSeconds}"
+                                          SelectionStart="{Binding SelectionStart}"
+                                          SelectionEnd="{Binding SelectionEnd}"
+                                          HasSelection="{Binding HasSelection}"
+                                          SelectedTrack="{Binding SelectionTrack}"
+                                          EditAllTracks="{Binding EditAllTracks}" />
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Status bar (replaces most of the old MessageBox calls) -->
+        <Border Grid.Row="2" Background="#252528" Padding="8,4">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <TextBlock Grid.Column="0" Text="{Binding StatusText}" Foreground="#CCCCCC" FontSize="11" VerticalAlignment="Center" />
+                <ProgressBar Grid.Column="1" IsVisible="{Binding IsBusy}" IsIndeterminate="True" Width="120" Margin="12,0" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Text="{Binding AutosaveText}" Foreground="#7FBF7F" FontSize="11" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
