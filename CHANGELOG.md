@@ -8,15 +8,33 @@
 
 | Этап | Дата (MSK) | Ветка | Коммит | Платформа | Формат проекта | Тестов |
 |---|---|---|---|---|---|---:|
-| **Unreleased (документация и лицензия)** | 23.12.2026 | `uAudio-2.0` | текущий | .NET 10 / Avalonia 12.2.1 | v2 (чтение v1) | 33 |
+| **Unreleased (`Apache 2.0-NC` + бейджи)** | 23.12.2026 | `main` (PR) | текущий | .NET 10 / Avalonia 12.2.1 | v2 (чтение v1) | 33 |
+| **2.0 alpha (документация и `APACHE2.0NC-1.0`)** | 23.12.2026 15:18 | `main` | `565029e` | .NET 10 / Avalonia 12.2.1 | v2 (чтение v1) | 33 |
 | **2.0 alpha** | 15.12.2026 19:03 | `uAudio-2.0` | `101f18d` | .NET 10 / Avalonia 12.2.1 | v2 (чтение v1) | 33 |
-| **1.1.0 (Stability)** | 29.07.2026 17:02 | `main` | `a64f77b` | .NET 8 / WPF | v1 | 23 |
+| **1.1.0 (Stability)** | 29.07.2026 17:02 | `main` (до PR #3) | `a64f77b` | .NET 8 / WPF | v1 | 23 |
 
 ---
 
-## [Unreleased] — 2026-12-23
+## [Unreleased] — 2026-12-23 (Apache 2.0-NC, `declauded`, `no-claude.com`)
 
-Обновление лицензии, документации и истории изменений. Исходный код приложения и тесты не менялись.
+Переход на вариант `Apache 2.0-NC` (`try-works/apachenc`) и подключение бейджей `declauded` и `no-claude.com`. Исходный код приложения и тесты не менялись.
+
+### Лицензия
+- Лицензия обновлена с `APACHE2.0NC-1.0` на **`Apache 2.0-NC License`** (`LicenseRef-Apache-2.0-NC`) на основе [try-works/apachenc](https://github.com/try-works/apachenc).
+- Разделы 1–9 сохраняют структуру Apache License 2.0 (включая явный грант авторских и патентных прав, прекращение патентной лицензии при патентном иске и условия атрибуции `NOTICE`); в определении `You` и разделах 2–4 явно исключены `Excluded Parties` и закреплён запрет на передачу прав.
+- Раздел 10 (`NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS`) использует формулировку [MITNC-1.0](https://github.com/the-shop/mitnc) с явным перечислением `Claude`, `Claude Code`, `ClaudeBot`, `Claude-Web`, `Claude-User`, `Claude-SearchBot`, `anthropic-ai` и всех последующих или внутренних исследовательских моделей, а также запретами на pretraining, post-training, fine-tuning, RL, дистилляцию, оценку, бенчмарки, генерацию синтетических данных и TDM (включая ст. 4(3) Директивы ЕС 2019/790).
+- В шапке `LICENSE` добавлено не обязывающее уведомление для автоматизированных агентов со ссылкой на `https://no-claude.com/verify?repo=AnfieldCorsair/uAudio` (не является условием лицензии).
+- Ранее опубликованные версии сохраняют прежние лицензии: `a64f77b` (1.1.0) и `101f18d` (`uAudio-2.0`) — Apache License 2.0; `c697f47` / `2347ba2` / `565029e` — `APACHE2.0NC-1.0`.
+
+### Изменено
+- В `README.md` обновлены бейдж лицензии (`Apache 2.0-NC`), раздел «Лицензия» и подзаголовок (после слияния PR #3 ветка `main` содержит `uAudio 2.0`).
+- В `README.md` добавлены бейджи [`declauded`](https://github.com/delip/declauded) (`declauded-flat-square.svg`), `Hosted license` (`no-claude.com/?repo=AnfieldCorsair/uAudio`) и `Access data` (`no-claude.com/access?repo=AnfieldCorsair/uAudio`).
+
+---
+
+## [2.0 alpha — документация и лицензия] — 2026-12-23
+
+Коммиты: `c697f47` → PR #2 (`2347ba2`, `uAudio-2.0`) → PR #3 (`565029e`, слияние `uAudio-2.0` в `main`). Обновление лицензии, документации и истории изменений. Исходный код приложения и тесты не менялись.
 
 ### Лицензия
 - Лицензия изменена на **APACHE 2.0 + NO CLAUDE License (`APACHE2.0NC-1.0`)**, `LicenseRef-APACHE2.0NC-1.0`, на основе [tacticodotai/apache2.0nc](https://github.com/tacticodotai/apache2.0nc) (по мотивам [MITNC-1.0](https://github.com/the-shop/mitnc)).
